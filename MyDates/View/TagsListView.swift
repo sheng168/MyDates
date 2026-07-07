@@ -85,7 +85,7 @@ struct TagsListView: View {
                 }
             }
             .listStyle(.sidebar)
-            .environment(\.defaultMinListRowHeight, 0)
+            .environment(\.defaultMinListRowHeight, 1)
             .navigationTitle("Tags")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {

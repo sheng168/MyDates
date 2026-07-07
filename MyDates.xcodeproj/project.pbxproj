@@ -20,7 +20,6 @@
 		3C0D8DD12A96DD04002F2779 /* ItemDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0D8DD02A96DD04002F2779 /* ItemDetail.swift */; };
 		3C0D8DD32A977DE4002F2779 /* PreviewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0D8DD22A977DE4002F2779 /* PreviewContainer.swift */; };
 		3C0D8DD62A978C88002F2779 /* ModelPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0D8DD52A978C88002F2779 /* ModelPreview.swift */; };
-		3C3CD8042AD0814D0051D252 /* WishKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3C3CD8032AD0814D0051D252 /* WishKit */; };
 		3C3CD8062AD081E40051D252 /* WishKitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3CD8052AD081E40051D252 /* WishKitView.swift */; };
 		3C3CD8082AD18A760051D252 /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3CD8072AD18A760051D252 /* SnapshotHelper.swift */; };
 		3C3EC2A12CE7B6DD00D0CF3F /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C3EC2A02CE7B6DD00D0CF3F /* ActivityKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
@@ -162,7 +161,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				3C3EC2A12CE7B6DD00D0CF3F /* ActivityKit.framework in Frameworks */,
-				3C3CD8042AD0814D0051D252 /* WishKit in Frameworks */,
 				3CDA43B92AD4DA9F000FBFCA /* Then in Frameworks */,
 				3CC79CF12ABB7C7A00A734CB /* KeweApp in Frameworks */,
 			);
@@ -357,7 +355,6 @@
 			name = MyDates;
 			packageProductDependencies = (
 				3CC79CF02ABB7C7A00A734CB /* KeweApp */,
-				3C3CD8032AD0814D0051D252 /* WishKit */,
 				3CDA43B82AD4DA9F000FBFCA /* Then */,
 			);
 			productName = MyDates;
@@ -457,7 +454,6 @@
 			mainGroup = 3C0D8D912A954099002F2779;
 			packageReferences = (
 				3CC79CEF2ABB7C7A00A734CB /* XCRemoteSwiftPackageReference "KeweApp" */,
-				3C3CD8022AD0814D0051D252 /* XCRemoteSwiftPackageReference "wishkit-ios" */,
 				3CDA43B72AD4DA9F000FBFCA /* XCRemoteSwiftPackageReference "Then" */,
 			);
 			productRefGroup = 3C0D8D9B2A954099002F2779 /* Products */;
@@ -718,7 +714,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MyDates/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Date Radar";
+				INFOPLIST_KEY_CFBundleDisplayName = "Long Timer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -753,7 +749,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MyDates/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Date Radar";
+				INFOPLIST_KEY_CFBundleDisplayName = "Long Timer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -978,14 +974,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		3C3CD8022AD0814D0051D252 /* XCRemoteSwiftPackageReference "wishkit-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/wishkit/wishkit-ios.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 4.0.2;
-			};
-		};
 		3CC79CEF2ABB7C7A00A734CB /* XCRemoteSwiftPackageReference "KeweApp" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sheng168/KeweApp.git";
@@ -1005,11 +993,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		3C3CD8032AD0814D0051D252 /* WishKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 3C3CD8022AD0814D0051D252 /* XCRemoteSwiftPackageReference "wishkit-ios" */;
-			productName = WishKit;
-		};
 		3CC79CF02ABB7C7A00A734CB /* KeweApp */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3CC79CEF2ABB7C7A00A734CB /* XCRemoteSwiftPackageReference "KeweApp" */;
