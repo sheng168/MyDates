@@ -314,64 +314,80 @@ def _fit_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont
     return (trimmed + ellipsis) if trimmed else ellipsis
 
 
+def _cubic(p0, p1, p2, p3, steps: int = 18) -> list[tuple[float, float]]:
+    points = []
+    for i in range(steps + 1):
+        t = i / steps
+        u = 1 - t
+        x = u**3 * p0[0] + 3 * u**2 * t * p1[0] + 3 * u * t**2 * p2[0] + t**3 * p3[0]
+        y = u**3 * p0[1] + 3 * u**2 * t * p1[1] + 3 * u * t**2 * p2[1] + t**3 * p3[1]
+        points.append((x, y))
+    return points
+
+
+def _map_svg(points, box: tuple[int, int, int, int], view=(980.0, 360.0)):
+    x0, y0, x1, y1 = box
+    sx = (x1 - x0) / view[0]
+    sy = (y1 - y0) / view[1]
+    return [(x0 + x * sx, y0 + y * sy) for x, y in points]
+
+
 def _draw_car(img: Image.Image, box: tuple[int, int, int, int]) -> None:
+    """Same side-profile EV geometry as the HTML SVG, sampled onto the OG canvas."""
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
-    cx = x0 + w / 2
-    ground = y1 - h * 0.18
 
-    draw.ellipse(
-        [cx - w * 0.42, ground - 10, cx + w * 0.42, ground + 28],
-        fill=(232, 33, 39, 48),
-    )
-    draw.ellipse(
-        [cx - w * 0.28, ground + 4, cx + w * 0.28, ground + 22],
-        fill=(255, 255, 255, 28),
-    )
+    halo = _map_svg([(100, 318), (880, 340)], box)
+    (hx0, hy0), (hx1, hy1) = halo[0], halo[1]
+    draw.ellipse([hx0, hy0 - 8, hx1, hy1 + 8], fill=(232, 33, 39, 52))
+    glow = _map_svg([(190, 322), (790, 338)], box)
+    draw.ellipse([glow[0][0], glow[0][1], glow[1][0], glow[1][1]], fill=(255, 255, 255, 28))
 
-    body = [
-        (x0 + w * 0.08, ground - h * 0.18),
-        (x0 + w * 0.16, ground - h * 0.42),
-        (x0 + w * 0.30, ground - h * 0.52),
-        (x0 + w * 0.46, ground - h * 0.70),
-        (x0 + w * 0.62, ground - h * 0.68),
-        (x0 + w * 0.78, ground - h * 0.48),
-        (x0 + w * 0.90, ground - h * 0.40),
-        (x0 + w * 0.93, ground - h * 0.22),
-        (x0 + w * 0.90, ground - h * 0.16),
-        (x0 + w * 0.10, ground - h * 0.16),
-    ]
-    draw.polygon(body, fill=(214, 220, 228, 255))
-    glass = [
-        (x0 + w * 0.33, ground - h * 0.50),
-        (x0 + w * 0.46, ground - h * 0.68),
-        (x0 + w * 0.62, ground - h * 0.66),
-        (x0 + w * 0.76, ground - h * 0.46),
-        (x0 + w * 0.33, ground - h * 0.46),
-    ]
-    draw.polygon(glass, fill=(90, 130, 160, 230))
-    draw.polygon(
-        [
-            (x0 + w * 0.88, ground - h * 0.34),
-            (x0 + w * 0.93, ground - h * 0.30),
-            (x0 + w * 0.92, ground - h * 0.24),
-            (x0 + w * 0.86, ground - h * 0.26),
-        ],
-        fill=(255, 72, 48, 255),
+    body_svg = (
+        _cubic((108, 236), (142, 236), (160, 184), (208, 170))
+        + [(312, 154)]
+        + _cubic((312, 154), (354, 104), (428, 82), (502, 80))
+        + [(618, 84)]
+        + _cubic((618, 84), (698, 90), (758, 134), (802, 170))
+        + [(880, 184)]
+        + _cubic((880, 184), (910, 188), (922, 212), (912, 236))
     )
+    draw.polygon(_map_svg(body_svg, box), fill=(214, 220, 228, 255))
 
-    for wx in (x0 + w * 0.28, x0 + w * 0.72):
-        r = h * 0.145
-        draw.ellipse([wx - r, ground - r, wx + r, ground + r], fill=(16, 18, 22, 255))
+    glass_svg = (
+        [(330, 154), (392, 96)]
+        + _cubic((392, 96), (430, 84), (470, 80), (502, 80))
+        + [(612, 84)]
+        + _cubic((612, 84), (668, 88), (710, 112), (742, 140))
+        + [(802, 170), (318, 170)]
+    )
+    draw.polygon(_map_svg(glass_svg, box), fill=(90, 130, 160, 235))
+
+    highlight = _map_svg(
+        [(392, 96), (404, 148), (742, 148), (742, 140), (612, 84), (502, 80)],
+        box,
+    )
+    draw.polygon(highlight, fill=(215, 230, 244, 70))
+
+    tail = _map_svg([(860, 198), (892, 204), (888, 220), (854, 216)], box)
+    draw.polygon(tail, fill=(255, 77, 46, 255))
+    head = _map_svg([(200, 198), (168, 206), (172, 218), (206, 212)], box)
+    draw.polygon(head, fill=(244, 247, 255, 230))
+
+    scale = min(w / 980.0, h / 360.0)
+    for cx, cy in ((300, 236), (720, 236)):
+        wx, wy = _map_svg([(cx, cy)], box)[0]
+        r = 52 * scale
+        draw.ellipse([wx - r, wy - r, wx + r, wy + r], fill=(18, 20, 26, 255))
         draw.ellipse(
-            [wx - r * 0.62, ground - r * 0.62, wx + r * 0.62, ground + r * 0.62],
-            outline=(198, 205, 214, 255),
+            [wx - r * 0.65, wy - r * 0.65, wx + r * 0.65, wy + r * 0.65],
+            outline=(197, 204, 214, 255),
             width=max(3, int(r * 0.12)),
         )
         draw.ellipse(
-            [wx - r * 0.22, ground - r * 0.22, wx + r * 0.22, ground + r * 0.22],
+            [wx - r * 0.22, wy - r * 0.22, wx + r * 0.22, wy + r * 0.22],
             fill=(10, 12, 16, 255),
         )
 
